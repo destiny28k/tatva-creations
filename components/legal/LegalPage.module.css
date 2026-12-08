@@ -1,0 +1,41 @@
+.page { background: var(--bg); }
+
+/* Title block on the soft off-white, under the header */
+.top { position: relative; background: #FAFAF8; border-bottom: 1px solid var(--line); }
+.head { padding-top: clamp(130px, 16vh, 170px); padding-bottom: clamp(48px, 7vw, 80px); }
+.head > :global(.cap) { color: var(--dot); }
+.head h1 { margin-top: 16px; font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: .95; letter-spacing: -.01em; color: var(--brand); }
+.intro { max-width: 40em; margin-top: 22px; font-size: 17px; line-height: 1.65; color: #45454A; }
+.updated { margin-top: 26px; color: var(--muted); }
+
+/* Contents on the left, text on the right */
+.body { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2.4fr); gap: clamp(32px, 6vw, 96px); padding-top: clamp(48px, 7vw, 88px); padding-bottom: clamp(80px, 10vw, 130px); }
+
+.toc { position: sticky; top: 32px; align-self: start; }
+.toc > :global(.cap) { color: var(--muted); }
+.toc ol { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 2px; border-left: 1px solid var(--line); }
+.toc a { display: block; padding: 6px 0 6px 16px; margin-left: -1px; border-left: 1px solid transparent; font-size: 14px; color: var(--muted); transition: color .2s, border-color .2s; }
+.toc a:hover { color: var(--brand); border-left-color: var(--brand); }
+
+.article { max-width: 44em; }
+.section { padding-bottom: 36px; margin-bottom: 36px; border-bottom: 1px solid var(--line); scroll-margin-top: 32px; }
+.section h2 { display: flex; align-items: baseline; gap: 14px; font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; color: var(--brand); margin-bottom: 14px; }
+.num { font-family: var(--body); font-size: 12px; font-weight: 500; letter-spacing: .12em; color: var(--dot); flex: none; transform: translateY(-.3em); }
+.section p, .section li { font-size: 16px; line-height: 1.7; color: #3A3A3E; }
+.section p + p { margin-top: 12px; }
+.section ul { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 8px; }
+.section li::marker { color: var(--dot); }
+
+.other { font-size: 15px; color: var(--muted); }
+.other a { color: var(--brand); border-bottom: 1px solid currentColor; }
+
+@media (prefers-reduced-motion: reduce) { .toc a { transition: none; } }
+
+/* Phones: the contents list sits above the text and is not sticky */
+@media (max-width: 860px) {
+  .body { grid-template-columns: 1fr; }
+  .toc { position: static; }
+  .toc ol { grid-template-columns: 1fr 1fr; border-left: 0; gap: 0 16px; }
+  .toc a { padding-left: 0; border-left: 0; }
+  .intro { font-size: 16px; }
+}

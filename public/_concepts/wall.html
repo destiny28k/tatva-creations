@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tatva service wall (mockup only)</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:"Hanken Grotesk",sans-serif;color:#111;background:#fff;overflow:hidden}
+header{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:20px 28px}
+header img{height:34px}header nav{display:flex;gap:30px;font:500 12.5px "Hanken Grotesk";letter-spacing:.12em;text-transform:uppercase}
+.cta{background:#23356B;color:#fff;border-radius:99px;padding:14px 22px;font:500 12.5px "Hanken Grotesk";letter-spacing:.12em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.cta:before{content:"";width:7px;height:7px;background:#EF7D22;transform:rotate(45deg)}
+.wall{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:26px;cursor:grab;user-select:none}
+.wall:active{cursor:grabbing}
+.row{display:flex;gap:26px;width:max-content;will-change:transform}
+.tile{width:300px;flex:none}
+.pic{height:300px;border-radius:4px;overflow:hidden;position:relative}
+.capt{margin-top:12px;font:500 12px "Hanken Grotesk";letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.capt span{color:#999}
+.svc{height:100%;padding:18px 20px 20px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.grp{font:500 10.5px "Hanken Grotesk";letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border-radius:99px;background:#fff;color:#23356B}
+.grp.d{background:#111;color:#fff}
+.svc svg{width:44px;height:34px;background:rgba(0,0,0,.28);border-radius:8px;padding:6px;backdrop-filter:blur(4px)}
+.svc h3{font:italic 400 40px/.95 "Instrument Serif";margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags i{font:500 10.5px "Hanken Grotesk";font-style:normal;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:5px 9px}
+.mast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;background:#fff;padding:44px 60px 34px;text-align:center;pointer-events:none;min-width:660px}
+.mast h1{font:400 112px/.9 "Instrument Serif";color:#23356B;margin:0}
+.split{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:20px;font:500 13px "Hanken Grotesk";letter-spacing:.16em;text-transform:uppercase}
+.split i{width:7px;height:7px;background:#EF7D22;transform:rotate(45deg)}
+.line{font:italic 400 24px "Instrument Serif";color:#444;margin-top:12px;height:1.3em}
+.line b{font-weight:400;display:inline-block;animation:in .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.fade{position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(90deg,#fff 0,transparent 8%,transparent 92%,#fff 100%)}
+.hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:4;font:500 12px "Hanken Grotesk";letter-spacing:.16em;text-transform:uppercase;color:#555;background:rgba(255,255,255,.85);padding:6px 10px}
+@media(max-width:860px){header nav,header .cta{display:none}.tile{width:210px}.pic{height:210px}.svc h3{font-size:27px}.tags i:nth-child(n+3){display:none}.mast{min-width:0;width:90%;padding:26px 18px}.mast h1{font-size:64px}.split{font-size:10px;gap:10px}.line{font-size:18px}}
+</style>
+</head>
+<body>
+<header><img src="/tatva/logo.png" alt="Tatva"><nav><a>Work</a><a>All products</a><a>About</a><a>Services</a></nav><a class="cta">Start a project</a></header>
+<div class="wall" id="wall"></div>
+<div class="fade"></div>
+<div class="mast"><h1>Tatva</h1><div class="split"><span>Print &amp; packaging</span><i></i><span>Digital solutions</span></div><div class="line" id="line"></div></div>
+<div class="hint">Drag to explore · click a service</div>
+
+<script>
+const ICON={
+concept:`<circle cx="60" cy="38" r="22"/><path d="M50 60h20M52 68h16M55 76h10"/><path d="M53 40q7-14 14 0"/>`,
+packaging:`<path d="M20 34l40-18 40 18-40 18z"/><path d="M20 34v38l40 16 40-16V34M60 52v36"/>`,
+print:`<rect x="26" y="8" width="68" height="74" rx="3"/><path d="M26 26h68M36 38h10M52 38h10M68 38h10M36 50h10M52 50h10M68 50h10"/>`,
+paper:`<path d="M8 76l52-14 52 14M8 76l52 12 52-12M34 69V36l12-6v35M60 62V16l16 10v40"/>`,
+production:`<circle cx="60" cy="46" r="22"/><circle cx="60" cy="46" r="7"/><path d="M60 18v-8M60 82v-8M32 46h-8M96 46h-8"/>`,
+execution:`<path d="M6 30h60v40H6zM66 44h26l16 14v12H66z"/><circle cx="26" cy="74" r="8"/><circle cx="88" cy="74" r="8"/>`,
+erp:`<rect x="8" y="8" width="104" height="72" rx="4"/><path d="M22 66V48M38 66V38M54 66V52M70 66V32M84 40h18M84 52h18"/>`,
+web:`<rect x="8" y="8" width="104" height="72" rx="4"/><path d="M8 22h104M20 36h40M20 46h30"/><rect x="70" y="32" width="30" height="36"/>`,
+shop:`<path d="M10 14h14l12 46h56l10-34H30"/><circle cx="44" cy="74" r="6"/><circle cx="84" cy="74" r="6"/>`,
+marketing:`<path d="M18 36h16l44-22v64L34 56H18zM90 30q12 16 0 32"/>`,
+social:`<rect x="36" y="4" width="48" height="84" rx="8"/><path d="M60 64s-14-8-14-18a7 7 0 0 1 14-3 7 7 0 0 1 14 3c0 10-14 18-14 18z"/>`,
+video:`<rect x="10" y="16" width="76" height="58" rx="6"/><path d="M86 36l24-14v46L86 54zM40 32l20 13-20 13z"/>`};
+const u=id=>`https://images.unsplash.com/photo-${id}?w=640&q=70&auto=format&fit=crop`;
+/* [title, icon, colour, tags, photo, group] — p = print & packaging, d = digital */
+const P=[
+["Concept development","concept","#23356B",["Brand ideas","Campaigns"],"1758691736980-c619fa4203bb"],
+["Packaging design","packaging","#C99400",["Cartons","Labels","Gift boxes"],"1782405183431-893f08e24b1a"],
+["Print promotion","print","#7E8C2D",["Calendars","Launch kits"],"1715154470884-1c2be0b0129f"],
+["Paper engineering","paper","#C2185B",["Pop-ups","Standees","Displays"],"1776042448583-2304f9c7c490"],
+["Design & production","production","#D9661A",["Artwork","Printing","Finishing"],"1758183961426-88d64eb5f787"],
+["Execution","execution","#3D4A5C",["Quality check","Delivery"],"1766040923580-16ad32fae8b4"]];
+const D=[
+["ERP systems","erp","#1F7A78",["Inventory","Billing","Reports"],"1551288049-bebda4e38f71"],
+["Websites","web","#5B3E96",["Company sites","Landing pages"],"1461749280684-dccba630e2f6"],
+["E-commerce stores","shop","#2F6FB0",["Online stores","Payments"],"1768987439370-bd60d3d0b28b"],
+["Digital marketing","marketing","#B23A2E",["SEO","Ads","Campaigns"],"1460925895917-afdab827c52f"],
+["Social media","social","#A0306E",["Instagram","LinkedIn"],"1759215524472-1b0686fdbd87"],
+["Content & reels","video","#4B4F8C",["Reels","Video","Creative"],"1574717024653-61fd2cf4d44d"]];
+const card=(s,digital)=>`<div class="tile"><div class="pic"><div class="svc" style="background:linear-gradient(to top,${s[2]} 0,${s[2]}ee 32%,${s[2]}00 74%),url(${u(s[4])}) center/cover">
+<div class="top"><span class="grp ${digital?"d":""}">${digital?"Digital":"Print & packaging"}</span><svg viewBox="0 0 120 92" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICON[s[1]]}</svg></div>
+<div><h3>${s[0]}</h3><div class="tags">${s[3].map(t=>`<i>${t}</i>`).join("")}</div></div></div></div>
+<div class="capt">${digital?"Digital":"Print & packaging"} <span>· ${s[0]}</span></div></div>`;
+/* Every row alternates print and digital, so both halves of the studio show equally */
+const ROWS=[[0,1,2,3,4,5],[3,5,1,4,0,2],[4,0,5,2,3,1]].map((r,ri)=>{const dOrder=[[0,1,2,3,4,5],[4,2,5,0,3,1],[1,3,0,5,2,4]][ri];return r.flatMap((pi,k)=>ri%2?[card(D[dOrder[k]],true),card(P[pi],false)]:[card(P[pi],false),card(D[dOrder[k]],true)])});
+const wall=document.getElementById("wall");
+wall.innerHTML=ROWS.map(r=>`<div class="row">${r.join("")}${r.join("")}</div>`).join("");
+const rows=[...wall.children];let pos=rows.map((_,i)=>-(i*170));
+const LINE=[["We design packaging.","#C99400"],["We engineer pop-ups.","#C2185B"],["We print.","#7E8C2D"],["We build websites.","#5B3E96"],["We run your ERP.","#1F7A78"],["We grow you online.","#B23A2E"]];
+let li=0;const line=document.getElementById("line");function setLine(){line.innerHTML=`<b style="color:${LINE[li][1]}">${LINE[li][0]}</b>`;li=(li+1)%LINE.length}setLine();setInterval(setLine,1900);
+let drag=false,lx=0,last=performance.now();
+wall.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX;wall.setPointerCapture(e.pointerId)});
+wall.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;pos=pos.map(p=>p+dx)});
+wall.addEventListener("pointerup",()=>drag=false);
+function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;rows.forEach((r,i)=>{const half=r.scrollWidth/2;if(!drag)pos[i]+=(i%2?1:-1)*28*dt;pos[i]=((pos[i]%half)-half)%half;r.style.transform=`translateX(${pos[i]}px)`});requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

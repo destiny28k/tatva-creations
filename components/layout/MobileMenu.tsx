@@ -7,8 +7,8 @@ import { BRAND, CONTACT } from "@/lib/content";
 import styles from "./MobileMenu.module.css";
 
 const LINKS = [
-  { href: "/#index", label: "Work" },
-  { href: "/work", label: "All products" },
+  { href: "/work", label: "All concepts" },
+  { href: "/digital", label: "Digital" },
   { href: "/#studio", label: "About" },
   { href: "/#services", label: "Services" },
   { href: "/#process", label: "Process" },

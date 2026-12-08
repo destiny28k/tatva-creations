@@ -1,0 +1,30 @@
+.section { padding: 0 0 clamp(80px, 10vw, 130px); }
+
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; margin-bottom: 40px; }
+.head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: .95; color: var(--brand); margin-top: 14px; }
+.head h2 em { font-style: italic; color: #1F7A78; }
+.head > p { max-width: 380px; color: var(--muted); line-height: 1.6; }
+.kicker { color: var(--dot); }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+.step { position: relative; padding: 26px 22px 30px; border-right: 1px solid var(--line); transition: background-color .4s; }
+.step:last-child { border-right: 0; }
+.step h3 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 30px; line-height: 1; color: var(--brand); margin: 12px 0 8px; }
+.step p { color: var(--muted); font-size: 14px; line-height: 1.55; }
+.code { color: #A5A5A0; transition: color .4s; }
+
+/* Progress bar along the bottom of each step */
+.progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: linear-gradient(90deg, #F5C518, #EF7D22); }
+.on { background: #FFFBF2; }
+.on .code, .done .code { color: var(--dot); }
+.on .progress { animation: fill 1.9s linear forwards; }
+.done .progress { width: 100%; }
+@keyframes fill { to { width: 100%; } }
+
+@media (prefers-reduced-motion: reduce) { .on .progress { animation: none; width: 100%; } }
+
+@media (max-width: 860px) {
+  .steps { grid-template-columns: 1fr; }
+  .step { border-right: 0; border-bottom: 1px solid var(--line); padding: 22px 20px 24px; }
+  .step:last-child { border-bottom: 0; }
+}

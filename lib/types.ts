@@ -34,3 +34,21 @@ export type CategorySlide = { word: string; caption: string; background: string;
 export type Client = { name: string; logo: string; width: number; height: number };
 export type Contact = { phone: string; phoneHref: string; email: string; location: string; linkedin: string; instagram: string; instagramHandle: string };
 
+
+/** A tile on the home hero's service wall. */
+export type WallIcon = "concept" | "packaging" | "print" | "paper" | "production" | "execution" | "erp" | "web" | "shop" | "marketing" | "social" | "video";
+export type WallService = {
+  id: string;
+  group: "print" | "digital";
+  title: string;
+  icon: WallIcon;
+  /** Card colour; the photo fades into it at the bottom. */
+  color: string;
+  tags: string[];
+  /** Craft or tech photo behind the card (not client work). */
+  photo: string;
+};
+
+/** A service on the /digital page. `demo` picks the small live preview drawn on its card. */
+export type DigitalDemo = "erp" | "web" | "shop" | "marketing" | "social" | "reels";
+export type DigitalService = { title: string; text: string; tags: string[]; demo: DigitalDemo; color: string };

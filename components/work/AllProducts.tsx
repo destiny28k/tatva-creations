@@ -50,8 +50,8 @@ export default function AllProducts({ projects, variant }: Props) {
       )}
       <div className={`wrap ${styles.inner}`}>
         <div className={styles.head}>
-          <p className={`cap ${styles.crumb}`}>Work / All products</p>
-          <h1 id="all-title">All products</h1>
+          <p className={`cap ${styles.crumb}`}>Work / All concepts</p>
+          <h1 id="all-title">All concepts</h1>
           <p className={styles.notice}>
             &copy; {STUDIO_NAME}. Every design on this page is protected by copyright. Images are watermarked and may not be copied,
             downloaded or reproduced without written permission.

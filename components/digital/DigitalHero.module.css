@@ -1,0 +1,95 @@
+/* /digital hero. Left: copy. Right: a flat print proof overlapping a website for the same brand.
+   On load the die-line draws, then the website builds block by block. Plays once. */
+
+.hero { position: relative; background: #FAFAF8; border-bottom: 1px solid var(--line); overflow: hidden; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(40px, 6vw, 96px); padding-top: clamp(130px, 16vh, 180px); padding-bottom: clamp(80px, 11vh, 120px); }
+
+/* Copy */
+
+.title { font-family: var(--serif); font-weight: 400; font-size: clamp(54px, 6.2vw, 96px); line-height: .94; letter-spacing: -.015em; color: var(--brand); }
+.title em { font-style: italic; color: #C2185B; }
+
+.lede { max-width: 34em; margin-top: 28px; font-size: 17px; line-height: 1.65; color: #45454A; }
+
+.ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 36px; }
+.ghost { font-size: 12.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; padding-block: 6px; background: linear-gradient(var(--fg), var(--fg)) left bottom / 100% 1px no-repeat; transition: background-size .3s; }
+.ghost:hover { background-size: 0 1px; background-position: right bottom; }
+
+/* What's included, as a quiet row under the buttons */
+.list { list-style: none; margin: 44px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); }
+.list li { display: flex; align-items: center; gap: 22px; }
+.list li + li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: #C9C9C4; margin-left: -12px; }
+
+/* Visual */
+.visual { position: relative; aspect-ratio: 6 / 5; }
+.note { position: absolute; left: 0; top: calc(100% + 12px); margin: 0; font-size: 10.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+
+/* The print proof: cream sheet, crop marks, a box net */
+.sheet { position: absolute; left: 0; top: 0; width: 50%; height: 74%; margin: 0; background: #F3EBDC; }
+.crop { position: absolute; width: 14px; height: 14px; border: 0 solid var(--fg); }
+.tl { left: -20px; top: -20px; border-right-width: 1px; border-bottom-width: 1px; }
+.tr { right: -20px; top: -20px; border-left-width: 1px; border-bottom-width: 1px; }
+.bl { left: -20px; bottom: -20px; border-right-width: 1px; border-top-width: 1px; }
+.br { right: -20px; bottom: -20px; border-left-width: 1px; border-top-width: 1px; }
+.net { position: absolute; inset: 9% 12%; width: 76%; height: 82%; overflow: visible; }
+.cut { fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s var(--ease-out) .3s forwards; }
+.fold { fill: none; stroke: var(--dot); stroke-width: 1.2; stroke-dasharray: .012 .012; opacity: 0; animation: show .6s ease 1.6s forwards; }
+.netLabel { font-family: var(--serif); font-style: italic; font-size: 15px; fill: var(--brand); opacity: 0; animation: show .6s ease 1.8s forwards; }
+
+/* The website, overlapping the sheet */
+.screen { position: absolute; right: 0; bottom: 0; width: 66%; height: 66%; margin: 0; background: #fff; border: 1px solid #DCDCD8; border-radius: 10px; box-shadow: 0 24px 48px -28px rgba(35, 53, 107, .35); }
+/* The sheet is partly covered by the screen, so its note sits above it */
+.sheet .note { top: auto; bottom: calc(100% + 10px); }
+.bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+.bar i { width: 8px; height: 8px; border-radius: 50%; background: #C2185B; }
+.bar i:nth-child(2) { background: #F5C518; }
+.bar i:nth-child(3) { background: #7E8C2D; }
+.bar b { margin-left: 10px; font-size: 10.5px; font-weight: 500; letter-spacing: .04em; color: var(--muted); }
+
+.page { height: calc(100% - 30px); padding: 6% 7%; display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: auto 1fr auto; gap: 7% 8%; }
+.page span { display: block; border-radius: 3px; background: #ECECE8; }
+
+/* Each block builds in, one after another */
+.nav, .lines span, .product, .cards span { opacity: 0; transform: translateY(8px); animation: build .6s var(--ease-out) forwards; }
+.nav { grid-column: span 2; display: flex; gap: 8px; animation-delay: 1.9s; }
+.nav span { width: 34px; height: 6px; }
+.nav span:first-child { width: 52px; background: var(--brand); }
+.lines { display: grid; align-content: center; gap: 10px; }
+.lines span { height: 8px; }
+.lines .h1 { height: 18px; background: var(--brand); animation-delay: 2.1s; }
+.lines .h1short { width: 70%; height: 18px; background: var(--brand); animation-delay: 2.2s; }
+.lines span:nth-child(3) { animation-delay: 2.35s; }
+.lines .short { width: 78%; animation-delay: 2.45s; }
+.lines .btn { width: 46%; height: 18px; margin-top: 4px; border-radius: 99px; background: #C2185B; animation-delay: 2.6s; }
+.product { display: grid; place-items: center; border-radius: 6px; background: #FDF3D6; animation-delay: 2.4s; }
+.product svg { width: 62%; height: auto; }
+.cards { grid-column: span 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cards span { height: 26px; }
+.cards span:nth-child(1) { animation-delay: 2.75s; }
+.cards span:nth-child(2) { animation-delay: 2.85s; }
+.cards span:nth-child(3) { animation-delay: 2.95s; }
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes show { to { opacity: 1; } }
+@keyframes build { to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cut { animation: none; stroke-dashoffset: 0; }
+  .fold, .netLabel, .nav, .lines span, .product, .cards span { animation: none; opacity: 1; transform: none; }
+  .ghost { transition: none; }
+}
+
+/* Tablet and phone: copy first, then the visual at full width */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; gap: 64px; padding-top: 110px; padding-bottom: 80px; }
+  .lede { font-size: 16px; }
+  .list { margin-top: 36px; }
+  .visual { width: calc(100% - 24px); margin: 0 auto; }
+}
+@media (max-width: 480px) {
+  .crop { display: none; }
+  .bar { height: 24px; }
+  .page { height: calc(100% - 24px); }
+  .note { font-size: 9.5px; letter-spacing: .1em; }
+}

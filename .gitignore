@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Social posts and reels (not part of the website)
+/_marketing/
+/_clients/

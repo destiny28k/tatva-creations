@@ -1,4 +1,4 @@
-import type { CategorySlide, Client, Contact, ListItem, Reason, ServiceGroup, Stat } from "./types";
+import type { CategorySlide, Client, Contact, ListItem, Reason, DigitalService, ServiceGroup, Stat, WallService } from "./types";
 
 // Site copy that is not a project, taken from Tatva's company profile. Moves to Sanity alongside the projects.
 
@@ -14,8 +14,8 @@ export const CONTACT: Contact = {
   phoneHref: "tel:+918108588335",
   email: "tatva.prints@gmail.com",
   location: "Navi Mumbai, Maharashtra",
-  linkedin: "https://www.linkedin.com/company/tatva-creatives",
-  instagram: "https://www.instagram.com/tatvacreatives",
+  linkedin: "https://www.linkedin.com/company/tatva-creatives/",
+  instagram: "https://www.instagram.com/tatvacreatives/",
   instagramHandle: "@tatvacreatives",
 };
 export const WHATSAPP_URL = "https://wa.me/918108588335";
@@ -103,6 +103,42 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
 /** Every service as a flat list, for the brief form. */
 export const SERVICES = SERVICE_GROUPS.flatMap((g) => g.items);
 
+/** Free Unsplash photo, cropped square by Unsplash before Next resizes it. */
+const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?w=900&h=900&fit=crop&auto=format&q=75`;
+
+/** Home hero wall: what the studio does, half print and packaging, half digital. Photos show the craft, not client products. */
+export const WALL_SERVICES: WallService[] = [
+  { id: "concept", group: "print", title: "Concept development", icon: "concept", color: "#23356B", tags: ["Brand ideas", "Campaigns"], photo: unsplash("1758691736980-c619fa4203bb") },
+  { id: "packaging", group: "print", title: "Packaging design", icon: "packaging", color: "#C99400", tags: ["Cartons", "Labels", "Gift boxes"], photo: unsplash("1782405183431-893f08e24b1a") },
+  { id: "print", group: "print", title: "Print promotion", icon: "print", color: "#7E8C2D", tags: ["Calendars", "Launch kits"], photo: unsplash("1715154470884-1c2be0b0129f") },
+  { id: "paper", group: "print", title: "Paper engineering", icon: "paper", color: "#C2185B", tags: ["Pop-ups", "Standees", "Displays"], photo: unsplash("1776042448583-2304f9c7c490") },
+  { id: "production", group: "print", title: "Design & production", icon: "production", color: "#D9661A", tags: ["Artwork", "Printing", "Finishing"], photo: unsplash("1758183961426-88d64eb5f787") },
+  { id: "execution", group: "print", title: "Execution", icon: "execution", color: "#3D4A5C", tags: ["Quality check", "Delivery"], photo: unsplash("1766040923580-16ad32fae8b4") },
+  { id: "erp", group: "digital", title: "ERP systems", icon: "erp", color: "#1F7A78", tags: ["Inventory", "Billing", "Reports"], photo: unsplash("1551288049-bebda4e38f71") },
+  { id: "websites", group: "digital", title: "Websites", icon: "web", color: "#5B3E96", tags: ["Company sites", "Landing pages"], photo: unsplash("1461749280684-dccba630e2f6") },
+  { id: "ecommerce", group: "digital", title: "E-commerce stores", icon: "shop", color: "#2F6FB0", tags: ["Online stores", "Payments"], photo: unsplash("1768987439370-bd60d3d0b28b") },
+  { id: "marketing", group: "digital", title: "Digital marketing", icon: "marketing", color: "#B23A2E", tags: ["SEO", "Ads", "Campaigns"], photo: unsplash("1460925895917-afdab827c52f") },
+  { id: "social", group: "digital", title: "Social media", icon: "social", color: "#A0306E", tags: ["Instagram", "LinkedIn"], photo: unsplash("1759215524472-1b0686fdbd87") },
+  { id: "content", group: "digital", title: "Content & reels", icon: "video", color: "#4B4F8C", tags: ["Reels", "Video", "Creative"], photo: unsplash("1574717024653-61fd2cf4d44d") },
+];
+
+/** Rows of the hero wall by service id. Every row alternates print and digital so both show equally. */
+export const SERVICE_WALL_ROWS: string[][] = [
+  ["concept", "erp", "packaging", "websites", "print", "ecommerce", "paper", "marketing", "production", "social", "execution", "content"],
+  ["social", "paper", "ecommerce", "execution", "content", "packaging", "erp", "production", "marketing", "concept", "websites", "print"],
+  ["production", "websites", "concept", "marketing", "execution", "erp", "print", "content", "paper", "ecommerce", "packaging", "social"],
+];
+
+/** The changing line under the studio name. */
+export const WALL_LINES: { text: string; color: string }[] = [
+  { text: "We design packaging.", color: "#C99400" },
+  { text: "We engineer pop-ups.", color: "#C2185B" },
+  { text: "We print.", color: "#7E8C2D" },
+  { text: "We build websites.", color: "#5B3E96" },
+  { text: "We run your ERP.", color: "#1F7A78" },
+  { text: "We grow you online.", color: "#B23A2E" },
+];
+
 export const PROCESS: ListItem[] = [
   { title: "Understanding the client", text: "We start with your brand, your audience and what the piece has to achieve." },
   { title: "Research & concept", text: "We study the market and shape concepts that fit the brief." },
@@ -127,3 +163,22 @@ export const FOLD_PHOTO = {
   caption: "Theotears D counter display",
   href: "/work/theotears-eye-drops-display",
 };
+
+/** /digital: the digital services, each with a live preview on its card. */
+export const DIGITAL_SERVICES: DigitalService[] = [
+  { title: "ERP systems", demo: "erp", color: "#1F7A78", text: "Stock, sales, billing and people in one system, set up around how your business already works.", tags: ["Inventory", "Billing", "Reports"] },
+  { title: "Websites", demo: "web", color: "#5B3E96", text: "Fast, good-looking company sites and landing pages that your team can update themselves.", tags: ["Company sites", "Landing pages"] },
+  { title: "E-commerce stores", demo: "shop", color: "#2F6FB0", text: "Online stores with payments and stock in sync, finished with the same care as your packaging.", tags: ["Online stores", "Payments"] },
+  { title: "Digital marketing", demo: "marketing", color: "#B23A2E", text: "Search, ads and campaigns that bring the right customers to your brand, with reports you can read.", tags: ["SEO", "Ads", "Campaigns"] },
+  { title: "Social media", demo: "social", color: "#A0306E", text: "Posts and content calendars that keep your brand in front of people every day.", tags: ["Instagram", "LinkedIn"] },
+  { title: "Content & reels", demo: "reels", color: "#4B4F8C", text: "Short videos and creative that make people stop scrolling: shot, edited and posted.", tags: ["Reels", "Video", "Creative"] },
+];
+
+/** /digital: how a digital project runs, in the same spirit as a print job. */
+export const DIGITAL_STEPS: ListItem[] = [
+  { title: "Discover", text: "Your business, your customers and what has to work on day one." },
+  { title: "Design", text: "Screens and flows, proofed and approved like artwork before any code." },
+  { title: "Build", text: "Fast, secure and tested on the phones your customers actually use." },
+  { title: "Launch", text: "Go live, train your team and hand over everything." },
+  { title: "Grow", text: "Marketing, reports and updates, month after month." },
+];

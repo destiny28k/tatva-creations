@@ -1,9 +1,9 @@
 .section { padding-block: clamp(72px, 10vw, 140px) clamp(48px, 7vw, 96px); display: grid; gap: clamp(28px, 4vw, 48px); }
 
-.head { display: flex; justify-content: space-between; align-items: end; gap: 20px 40px; flex-wrap: wrap; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 40px; flex-wrap: wrap; padding-bottom: 4px; }
 .titles { display: grid; gap: 14px; }
 .titles > :global(.cap) { color: var(--muted); }
-.titles h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 6vw, 96px); line-height: .95; letter-spacing: -.01em; max-width: 14ch; }
+.titles h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4.8vw, 76px); line-height: 1; letter-spacing: -.01em; max-width: 18ch; }
 
 /* Switch between the two groups; the dark pill slides under the active one */
 .switch { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 5px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); }

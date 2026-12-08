@@ -1,0 +1,171 @@
+/* Home hero: headline on the left, a die-cut net that folds into a box on the right.
+   The box is driven by CSS variables set from Hero.tsx: --f1 (sides fold), --f2 (lid fold), --rx/--ry (turn). */
+
+.hero {
+  position: relative;
+  min-height: var(--screen);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 50%, rgba(245, 197, 24, .12), transparent 42%),
+    radial-gradient(circle at 15% 85%, rgba(35, 53, 107, .06), transparent 40%),
+    #FAFAF8;
+  isolation: isolate;
+}
+
+/* Faint dieline marks behind everything, like a cutting sheet */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 119px, rgba(35, 53, 107, .07) 119px 120px),
+    repeating-linear-gradient(0deg, transparent 0 119px, rgba(35, 53, 107, .07) 119px 120px);
+  mask-image: radial-gradient(ellipse at 70% 50%, #000 10%, transparent 70%);
+}
+
+.grid {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  padding-top: 110px;
+  padding-bottom: 70px;
+}
+
+/* Copy */
+.eyebrow { color: var(--brand); display: flex; align-items: center; gap: 10px; margin-bottom: 26px; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--dot); transform: rotate(45deg); flex: none; }
+
+.title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(46px, 6.4vw, 96px);
+  line-height: .98;
+  letter-spacing: -.015em;
+}
+.slot { display: block; height: 1.08em; overflow: hidden; }
+.word {
+  display: inline-block;
+  font-style: italic;
+  animation: wordIn .7s var(--ease-out) both;
+}
+@keyframes wordIn {
+  from { transform: translateY(105%) rotate(4deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.lede { max-width: 470px; margin-top: 26px; font-size: 17px; line-height: 1.6; color: #3A3A38; }
+
+.ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 34px; }
+.ghost {
+  font: 500 12.5px var(--body);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding-block: 6px;
+  background: linear-gradient(var(--fg), var(--fg)) left bottom / 100% 1px no-repeat;
+  transition: background-size .3s;
+}
+.ghost:hover { background-size: 0 1px; background-position: right bottom; }
+
+/* The box */
+.stageWrap { --s: clamp(150px, 17vw, 220px); display: flex; flex-direction: column; align-items: center; }
+
+.stage {
+  width: 100%;
+  height: calc(var(--s) * 2.5);
+  display: grid;
+  place-items: center;
+  perspective: 1300px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline-offset: 8px;
+}
+.stage:active { cursor: grabbing; }
+
+.rig {
+  --f1: 0;
+  --f2: 0;
+  --rx: 0deg;
+  --ry: 0deg;
+  width: var(--s);
+  height: var(--s);
+  transform-style: preserve-3d;
+  transform:
+    translateY(calc(var(--s) * .5 * (1 - var(--f2))))
+    rotateX(var(--rx)) rotateY(var(--ry))
+    scale(calc(.55 + .45 * var(--f1)));
+}
+
+.cube { width: 100%; height: 100%; transform-style: preserve-3d; }
+
+.panel {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  transform-style: preserve-3d;
+}
+
+/* Front face; it moves forward so the folded box turns around its own centre */
+.front { position: relative; transform: translateZ(calc(var(--s) * .5 * var(--f1))); }
+.top { bottom: 100%; left: 0; transform-origin: 50% 100%; transform: rotateX(calc(90deg * var(--f1))); }
+.lid { bottom: 100%; left: 0; transform-origin: 50% 100%; transform: rotateX(calc(90deg * var(--f2))); }
+.bottom { top: 100%; left: 0; transform-origin: 50% 0; transform: rotateX(calc(-90deg * var(--f1))); }
+.left { right: 100%; top: 0; transform-origin: 100% 50%; transform: rotateY(calc(-90deg * var(--f1))); }
+.right { left: 100%; top: 0; transform-origin: 0 50%; transform: rotateY(calc(90deg * var(--f1))); }
+
+.face {
+  position: absolute;
+  inset: 0;
+  padding: 9%;
+  /* Dashed fold lines show while the net is flat and fade as it folds */
+  outline: 1.5px dashed rgba(17, 17, 17, calc(.35 * (1 - var(--f1))));
+  outline-offset: -1px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
+}
+
+.card {
+  height: 100%;
+  background: #fff;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  padding: 8% 6%;
+}
+.art { width: 100%; flex: 1; min-height: 0; }
+.label {
+  font: 600 clamp(9px, .9vw, 11.5px) var(--body);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--brand);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.hint { margin-top: 6px; text-align: center; }
+
+/* Tablets and phones: text first, then a smaller box */
+@media (max-width: 860px) {
+  .hero { min-height: 0; align-items: flex-start; }
+  .grid { grid-template-columns: 1fr; gap: 10px; padding-top: 96px; padding-bottom: 48px; }
+  .eyebrow { margin-bottom: 18px; font-size: 10px; letter-spacing: .12em; }
+  .title { font-size: clamp(40px, 11vw, 64px); }
+  .lede { font-size: 15.5px; margin-top: 18px; }
+  .ctas { margin-top: 26px; }
+  .stageWrap { --s: clamp(120px, 34vw, 190px); margin-top: 12px; }
+  .label { font-size: 9px; letter-spacing: .08em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word { animation: none; }
+  .ghost { transition: none; }
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tatva hero concepts (mockup only)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Hanken Grotesk",sans-serif;color:#111;background:#E9E9E6}
+.label{max-width:1280px;margin:48px auto 12px;padding:0 24px;display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.label h2{font:400 34px "Instrument Serif",serif;margin:0}.label p{margin:0;color:#666;font-size:14px;max-width:560px}
+.frame{max-width:1280px;margin:0 auto;border-radius:14px;overflow:hidden;background:#FAFAF8;box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 34px}
+.nav img{height:30px}.nav span{font:500 12px "Hanken Grotesk";letter-spacing:.12em;text-transform:uppercase;display:flex;gap:28px}
+.nav .pill{background:#23356B;color:#fff;border-radius:99px;padding:11px 18px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:30px 34px 60px;min-height:620px}
+.eb{font:500 11.5px "Hanken Grotesk";letter-spacing:.14em;text-transform:uppercase;color:#23356B;display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.eb:before{content:"";width:8px;height:8px;background:#EF7D22;transform:rotate(45deg)}
+h1{font:400 clamp(46px,5.6vw,84px)/.98 "Instrument Serif",serif;margin:0;letter-spacing:-.01em}
+.slot{display:block;height:1.06em;overflow:hidden}.slot i{display:inline-block}
+.in{animation:in .75s cubic-bezier(.2,.8,.2,1) both}@keyframes in{from{transform:translateY(105%) rotate(3deg);opacity:0}to{transform:none;opacity:1}}
+.lede{max-width:440px;margin:26px 0 30px;font-size:17px;line-height:1.6;color:#3a3a38}
+.ctas{display:flex;gap:22px;align-items:center}.btn{background:#23356B;color:#fff;border-radius:99px;padding:14px 22px;font:500 12.5px "Hanken Grotesk";letter-spacing:.12em;text-transform:uppercase}
+.ghost{font:500 12.5px "Hanken Grotesk";letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #111;padding-bottom:4px}
+/* A: reel window */
+.win{position:relative;height:560px;border-radius:18px;overflow:hidden;background:#ddd}
+.win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1s,transform 4s linear}
+.win img.on{opacity:1;transform:scale(1)}
+.cap{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:end;color:#fff;font:500 12px "Hanken Grotesk";letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.cap b{font:400 24px "Instrument Serif";letter-spacing:0;text-transform:none;display:block}
+.bar{position:absolute;left:18px;right:18px;top:18px;display:flex;gap:6px}.bar i{flex:1;height:2px;background:rgba(255,255,255,.35);overflow:hidden}.bar i b{display:block;height:100%;width:0;background:#fff}
+/* B: card deck */
+.deck{position:relative;height:560px}
+.card{position:absolute;left:50%;top:50%;width:360px;height:450px;margin:-225px 0 0 -180px;border-radius:14px;overflow:hidden;background:#fff;padding:10px 10px 46px;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.card img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
+.card span{position:absolute;left:16px;bottom:14px;font:500 11.5px "Hanken Grotesk";letter-spacing:.12em;text-transform:uppercase;color:#23356B}
+.card em{position:absolute;right:16px;bottom:11px;font:italic 400 18px "Instrument Serif";color:#888}
+/* C: blueprint wipe */
+.bp{position:relative;height:560px;border-radius:18px;overflow:hidden}
+.bp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.blue{position:absolute;inset:0;background:#23356B;clip-path:inset(0 0 0 var(--w,0%))}
+.blue svg{position:absolute;inset:0;width:100%;height:100%}
+.edge{position:absolute;top:0;bottom:0;left:var(--w,0%);width:2px;background:#EF7D22;box-shadow:0 0 0 6px rgba(239,125,34,.15)}
+.tag{position:absolute;left:18px;bottom:18px;background:#fff;border-radius:99px;padding:9px 14px;font:500 11.5px "Hanken Grotesk";letter-spacing:.12em;text-transform:uppercase;color:#23356B}
+.tag2{position:absolute;right:18px;top:18px;color:#fff;font:500 11.5px "Hanken Grotesk";letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.ref{max-width:1280px;margin:10px auto 0;padding:0 24px;color:#777;font-size:13px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:10px 20px 40px;min-height:0}.win,.deck,.bp{height:420px}.card{width:270px;height:340px;margin:-170px 0 0 -135px}.nav span{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ A ============ -->
+<div class="label"><h2>A · The reel window</h2><p>One bold line on the left, its last words change. On the right, a tall window plays your real work full-bleed, in sync with the line. Story-style progress bars make people wait for the next one.</p></div>
+<div class="frame">
+  <div class="nav"><img src="/tatva/logo.png" alt=""><span><a>Work</a><a>About</a><a>Services</a><a class="pill">Start a project</a></span></div>
+  <div class="hero">
+    <div>
+      <div class="eb">Concept · Packaging · Print · Paper engineering · Digital</div>
+      <h1>We create<span class="slot"><i id="aW" class="in" style="color:#23356B">boxes that sell.</i></span></h1>
+      <p class="lede">From the first sketch to the finished piece in your hand — packaging, displays, calendars and pop-ups, plus the websites and campaigns that carry them online.</p>
+      <div class="ctas"><a class="btn">See our work</a><a class="ghost">Start a project</a></div>
+    </div>
+    <div class="win" id="aWin">
+      <div class="bar" id="aBar"></div>
+      <div class="cap"><div><span id="aCat">Packaging</span><b id="aName">Fragkart perfume boxes</b></div><span id="aNum">01 / 06</span></div>
+    </div>
+  </div>
+</div>
+<p class="ref">Reference: Studio Chapeaux, a Hamburg packaging studio and Awwwards Site of the Day — one statement over a reel of their packaging work.</p>
+
+<!-- ============ B ============ -->
+<div class="label"><h2>B · The proof deck</h2><p>Left says plainly who Tatva is, with one changing word. Right is a stack of your work, dealt like printed proofs on a studio table: the top card flips away every few seconds and the next service appears.</p></div>
+<div class="frame">
+  <div class="nav"><img src="/tatva/logo.png" alt=""><span><a>Work</a><a>About</a><a>Services</a><a class="pill">Start a project</a></span></div>
+  <div class="hero">
+    <div>
+      <div class="eb">Tatva Creative Studio</div>
+      <h1>Ideas, made<span class="slot"><i id="bW" class="in" style="color:#C2185B">in paper.</i></span></h1>
+      <p class="lede">Tatva is a creative studio for concept, packaging, print, paper engineering and digital. We design it, engineer it, print it and launch it.</p>
+      <div class="ctas"><a class="btn">See our work</a><a class="ghost">Start a project</a></div>
+    </div>
+    <div class="deck" id="deck"></div>
+  </div>
+</div>
+<p class="ref">Reference: The Blackpepper Studio, Awwwards Site of the Day — opens with one clear sentence of what they do, then lets the work speak.</p>
+
+<!-- ============ C ============ -->
+<div class="label"><h2>C · Blueprint to product</h2><p>The right side starts as a navy dieline blueprint. A cutting line sweeps across and reveals the real finished product underneath. Curiosity first, then the "aha".</p></div>
+<div class="frame">
+  <div class="nav"><img src="/tatva/logo.png" alt=""><span><a>Work</a><a>About</a><a>Services</a><a class="pill">Start a project</a></span></div>
+  <div class="hero">
+    <div>
+      <div class="eb">Concept · Packaging · Print · Paper engineering · Digital</div>
+      <h1>Every brand starts<span class="slot"><i id="cW" class="in" style="color:#EF7D22">as a flat sheet.</i></span></h1>
+      <p class="lede">We take it the rest of the way: the idea, the structure, the print run and the shelf. And then we take it online.</p>
+      <div class="ctas"><a class="btn">See our work</a><a class="ghost">Start a project</a></div>
+    </div>
+    <div class="bp" id="bp">
+      <img id="cImg" src="/tatva/work/theotears-display.jpg" alt="">
+      <div class="blue" id="blue"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="1.4">
+        <g opacity=".12" stroke-width="1"><path d="M0 70H600M0 140H600M0 210H600M0 280H600M0 350H600M0 420H600M0 490H600M75 0V560M150 0V560M225 0V560M300 0V560M375 0V560M450 0V560M525 0V560"/></g>
+        <path d="M150 120h300v320H150z"/><path d="M150 120h-70v320h70M450 120h70v320h-70M150 120v-70h300v70M150 440v60h300v-60" />
+        <path stroke-dasharray="7 6" stroke="#F5C518" d="M150 120v320M450 120v320M150 120h300M150 440h300"/>
+        <path d="M80 120l-30 30v260l30 30M520 120l30 30v260l-30 30"/>
+        <text x="160" y="110" fill="#fff" stroke="none" font-family="Hanken Grotesk" font-size="11" letter-spacing="2">FOLD</text>
+        <text x="160" y="465" fill="#F5C518" stroke="none" font-family="Hanken Grotesk" font-size="11" letter-spacing="2">CUT · 300 GSM</text>
+      </svg></div>
+      <div class="edge" id="edge"></div>
+      <div class="tag2">Dieline → finished piece</div>
+      <div class="tag" id="cTag">Paper engineering · Theotears display</div>
+    </div>
+  </div>
+</div>
+<p class="ref">Reference idea: packaging studios showing a dieline next to the finished pack — turned into one animated reveal.</p>
+<div style="height:80px"></div>
+
+<script>
+const W=[
+ {img:"/tatva/work/fragkart.jpg",cat:"Packaging",name:"Fragkart perfume boxes",a:"boxes that sell.",c:"#23356B"},
+ {img:"/tatva/work/theotears-display.jpg",cat:"Paper engineering",name:"Theotears pop-up display",a:"pop-ups that surprise.",c:"#C2185B"},
+ {img:"/tatva/work/jsw-calendar.jpg",cat:"Print",name:"JSW desk calendar",a:"calendars people keep.",c:"#7E8C2D"},
+ {img:"/thf/p2-1.jpg",cat:"Packaging",name:"The Health Factory range",a:"brands that stand out.",c:"#EF7D22"},
+ {img:"/tatva/work/mirbeg.jpg",cat:"Print promotion",name:"Mirbeg S launch display",a:"displays that stop people.",c:"#23356B"},
+ {img:"/tatva/work/hypertension-standee.jpg",cat:"Paper engineering",name:"World Hypertension Day standee",a:"ideas that stand up.",c:"#C2185B"}];
+function swap(id,text,color){const w=document.getElementById(id),n=w.cloneNode();n.textContent=text;n.style.color=color;w.replaceWith(n)}
+const pad=n=>String(n).padStart(2,"0");
+/* A */
+const win=document.getElementById("aWin"),bar=document.getElementById("aBar");
+const imgs=W.map((w,i)=>{const im=new Image();im.src=w.img;win.prepend(im);bar.insertAdjacentHTML("beforeend","<i><b></b></i>");return im});
+let ai=0,DUR=3000;function showA(i){imgs.forEach((m,k)=>m.classList.toggle("on",k===i));swap("aW",W[i].a,W[i].c);
+ document.getElementById("aCat").textContent=W[i].cat;document.getElementById("aName").textContent=W[i].name;document.getElementById("aNum").textContent=pad(i+1)+" / "+pad(W.length);
+ [...bar.children].forEach((b,k)=>{const f=b.firstChild;f.style.transition="none";f.style.width=k<i?"100%":"0";if(k===i){f.offsetWidth;f.style.transition="width "+DUR+"ms linear";f.style.width="100%"}})}
+showA(0);setInterval(()=>{ai=(ai+1)%W.length;showA(ai)},DUR);
+/* B */
+const deck=document.getElementById("deck"),BW=[["in paper.","#C2185B"],["in print.","#EF7D22"],["in a box.","#23356B"],["on screen.","#7E8C2D"]];
+const cards=W.map((w,i)=>{const d=document.createElement("div");d.className="card";d.innerHTML=`<img src="${w.img}" alt=""><span>${w.cat}</span><em>${pad(i+1)}</em>`;deck.appendChild(d);return d});
+let order=cards.map((_,i)=>i),bi=0;
+function layB(){order.forEach((ci,pos)=>{const c=cards[ci];c.style.zIndex=100-pos;const r=[-2,5,-7,9,-4,3][ci];c.style.transform=`translate(${pos*10}px,${pos*-6}px) rotate(${pos===0?r/2:r}deg)`;c.style.opacity=pos>3?0:1})}
+layB();setInterval(()=>{const top=cards[order[0]];top.style.transform="translate(-140%,-10%) rotate(-24deg)";top.style.opacity=0;
+ setTimeout(()=>{order.push(order.shift());layB()},500);bi=(bi+1)%BW.length;swap("bW",BW[bi][0],BW[bi][1])},2600);
+/* C */
+const CW=[["as a flat sheet.","#EF7D22"],["as a rough sketch.","#23356B"],["as a bold idea.","#C2185B"]];
+const CI=[{img:"/tatva/work/theotears-display.jpg",t:"Paper engineering · Theotears display"},{img:"/tatva/work/dosa-plaza.jpg",t:"Packaging · Dosa Plaza boxes"},{img:"/tatva/work/hypertension-standee.jpg",t:"Paper engineering · Hypertension standee"},{img:"/thf/p0-1.jpg",t:"Packaging · The Health Factory"}];
+let ci=0,cwi=0,t0=performance.now();const bp=document.getElementById("bp"),blue=document.getElementById("blue"),edge=document.getElementById("edge");
+function tickC(t){const p=((t-t0)%5000)/5000;let w;if(p<.25)w=0;else if(p<.6)w=(p-.25)/.35;else if(p<.9)w=1;else w=1-(p-.9)/.1;
+ w=w<.5?2*w*w:1-Math.pow(-2*w+2,2)/2;const pct=(w*100).toFixed(2)+"%";blue.style.setProperty("--w",pct);edge.style.setProperty("--w",pct);edge.style.opacity=w>0&&w<1?1:0;
+ const cyc=Math.floor((t-t0)/5000);if(cyc!==ci){ci=cyc;const it=CI[ci%CI.length];document.getElementById("cImg").src=it.img;document.getElementById("cTag").textContent=it.t;cwi=(cwi+1)%CW.length;swap("cW",CW[cwi][0],CW[cwi][1])}
+ requestAnimationFrame(tickC)}requestAnimationFrame(tickC);
+</script>
+</body>
+</html>

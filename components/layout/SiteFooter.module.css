@@ -1,4 +1,8 @@
 .mega { font-family: var(--serif); font-size: clamp(120px, 31vw, 480px); line-height: .8; letter-spacing: -.03em; text-align: center; white-space: nowrap; overflow: hidden; padding-top: clamp(40px, 6vw, 80px); color: var(--brand); }
+/* A zero-size anchor on the baseline, just after the last "a". The dot sits over that letter, the small bird to its upper right. */
+.perch { position: relative; display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+.perch::before { content: ""; position: absolute; left: -.17em; bottom: .55em; width: .07em; height: .07em; border-radius: 50%; background: currentColor; }
+.bird { position: absolute; left: .02em; bottom: .5em; width: .3em; height: auto; max-width: none; }
 .stripe { display: grid; grid-template-columns: repeat(5, 1fr); height: 8px; margin-top: clamp(20px, 3vw, 36px); }
 .bottom { padding-block: 26px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; color: var(--muted); font-size: 13.5px; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 18px; }

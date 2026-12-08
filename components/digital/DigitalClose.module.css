@@ -1,0 +1,45 @@
+.section { padding: 0 0 clamp(80px, 10vw, 130px); }
+.kicker { color: var(--dot); }
+
+.head { max-width: 760px; margin-bottom: 40px; }
+.head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: .95; color: var(--brand); margin: 14px 0 18px; }
+.head h2 em { font-style: italic; color: #EF7D22; }
+.head p { color: var(--muted); line-height: 1.6; max-width: 480px; }
+
+.duo { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.side { position: relative; min-height: 340px; padding: 28px; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
+.side h3 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(32px, 3.4vw, 44px); line-height: 1; }
+.paper { background: #F3EBDC; color: var(--brand); }
+.pixels { background: linear-gradient(135deg, var(--brand), #5B3E96 55%, #C2185B); color: #fff; }
+
+/* A printed box on one side, a small website on the other */
+.box { position: absolute; right: 34px; top: 40px; width: 130px; height: 130px; border-radius: 4px; background: #F5C518; box-shadow: 16px 16px 0 #EF7D22; transform: rotate(-8deg); transition: transform .6s var(--ease-out); }
+.box i { position: absolute; left: 12px; bottom: 12px; font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--brand); }
+.site { position: absolute; right: 34px; top: 40px; width: 200px; padding: 12px; border-radius: 8px; background: #fff; box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .5); transform: rotate(4deg); transition: transform .6s var(--ease-out); }
+.site i { display: block; height: 10px; margin-bottom: 8px; border-radius: 3px; background: #E8E8E5; }
+.site i:first-child { height: 34px; background: linear-gradient(90deg, #F5C518, #EF7D22); }
+.site i:nth-child(3) { width: 70%; }
+.site i:last-child { width: 44%; height: 16px; margin: 0; border-radius: 99px; background: var(--brand); }
+.paper:hover .box { transform: rotate(-2deg) translateY(-6px); }
+.pixels:hover .site { transform: rotate(0) translateY(-6px); }
+
+.plus { position: absolute; left: 50%; top: 50%; z-index: 1; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; font-family: var(--serif); font-size: 32px; line-height: 1; color: var(--brand); }
+
+/* Call to action band in the brand navy */
+.cta { background: var(--brand); color: #F3F1EA; padding: clamp(90px, 12vw, 150px) 0; text-align: center; }
+.cta h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(50px, 8vw, 120px); line-height: .92; margin: 18px 0 36px; }
+.cta h2 em { font-style: italic; color: #F5C518; }
+.ctas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 26px; }
+.cta .light { background: #F3F1EA; color: var(--brand); }
+.cta .light:hover { background: #fff; }
+.ghost { font-size: 12.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; padding-block: 6px; background: linear-gradient(#F3F1EA, #F3F1EA) left bottom / 100% 1px no-repeat; transition: background-size .3s; }
+.ghost:hover { background-size: 0 1px; background-position: right bottom; }
+
+@media (prefers-reduced-motion: reduce) { .box, .site { transition: none; } }
+
+@media (max-width: 760px) {
+  .duo { grid-template-columns: 1fr; }
+  .side { min-height: 280px; padding: 22px; }
+  .box { width: 100px; height: 100px; right: 26px; top: 30px; }
+  .site { width: 160px; right: 22px; top: 30px; }
+}

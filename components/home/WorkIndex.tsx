@@ -87,7 +87,7 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
       </div>
       <p className={styles.all}>
         <Link className={pill.pill} href="/work" scroll={false}>
-          View all products
+          View all concepts
         </Link>
       </p>
 

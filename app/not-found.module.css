@@ -1,0 +1,16 @@
+.page { position: relative; min-height: var(--screen); display: flex; align-items: center; background: #FAFAF8; }
+.inner { width: 100%; padding-top: 120px; padding-bottom: 80px; text-align: center; }
+
+.code { display: inline-block; font-family: var(--serif); font-size: clamp(120px, 22vw, 260px); line-height: .9; letter-spacing: -.02em; color: var(--brand); }
+/* The Tatva bird perched on the last 4 */
+.perch { position: relative; display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+.bird { position: absolute; left: -.2em; bottom: .62em; width: .28em; height: auto; max-width: none; }
+
+.inner h1 { margin-top: 18px; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.05; color: var(--fg); }
+.text { max-width: 30em; margin: 16px auto 0; color: var(--muted); line-height: 1.6; }
+
+.ctas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 28px; margin-top: 34px; }
+.ghost { font-size: 12.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; padding-block: 6px; background: linear-gradient(var(--fg), var(--fg)) left bottom / 100% 1px no-repeat; transition: background-size .3s; }
+.ghost:hover { background-size: 0 1px; background-position: right bottom; }
+
+@media (prefers-reduced-motion: reduce) { .ghost { transition: none; } }
