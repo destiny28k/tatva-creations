@@ -251,7 +251,7 @@ export default function ServiceWall({ rows, lines, header }: Props) {
         <h1 className={styles.name}>
           {STUDIO_NAME}
           {/* The bird from the logo, placed beside the name as it is in the logo */}
-          <Image className={styles.bird} src="/tatva/bird.png" alt="" width={385} height={305} sizes="120px" priority draggable={false} />
+          <Image className={styles.bird} src="/tatva/bird.png" alt="" width={745} height={525} sizes="120px" priority draggable={false} />
         </h1>
         <p className={`cap ${styles.split}`}>
           <span>Print &amp; packaging</span>

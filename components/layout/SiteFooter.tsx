@@ -9,9 +9,9 @@ export default function SiteFooter() {
       <div className={styles.mega} aria-hidden="true" data-reveal="">
         {STUDIO_NAME.slice(0, -1)}
         {STUDIO_NAME.slice(-1)}
-        {/* A dot over the last "a", and a small Tatva bird in the space to its upper right */}
+        {/* Two dots over the last "a", and a small Tatva bird in the space to its upper right */}
         <span className={styles.perch}>
-          <Image className={styles.bird} src="/tatva/bird.png" alt="" width={385} height={305} sizes="(max-width: 600px) 40px, 110px" draggable={false} />
+          <Image className={styles.bird} src="/tatva/bird.png" alt="" width={745} height={525} sizes="(max-width: 600px) 40px, 110px" draggable={false} />
         </span>
       </div>
       {/* The five colours of the Tatva bird, as on the company profile */}

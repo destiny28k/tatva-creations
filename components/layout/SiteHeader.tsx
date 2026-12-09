@@ -16,7 +16,7 @@ export default function SiteHeader({ home = true }: Props) {
     <header className={styles.top} data-no-drag="">
       <div className={styles.inner}>
         <Link className={styles.logo} href={home ? "#top" : "/"} aria-label={home ? `${STUDIO_FULL_NAME}, back to top` : `${STUDIO_FULL_NAME}, home`}>
-          <Image src="/tatva/tatva-logo.png" alt={STUDIO_FULL_NAME} width={1045} height={305} sizes="160px" priority draggable={false} />
+          <Image src="/tatva/tatva-logo.png" alt={STUDIO_FULL_NAME} width={2000} height={815} sizes="240px" priority draggable={false} />
         </Link>
         <nav className={styles.nav} aria-label="Main">
           <Link href="/work" scroll={false}>All concepts</Link>

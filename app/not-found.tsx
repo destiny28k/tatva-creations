@@ -13,7 +13,7 @@ export default function NotFound() {
         <p className={styles.code} aria-hidden="true">
           404
           <span className={styles.perch}>
-            <Image className={styles.bird} src="/tatva/bird.png" alt="" width={385} height={305} sizes="120px" draggable={false} />
+            <Image className={styles.bird} src="/tatva/bird.png" alt="" width={745} height={525} sizes="120px" draggable={false} />
           </span>
         </p>
         <h1>This page has been folded away.</h1>

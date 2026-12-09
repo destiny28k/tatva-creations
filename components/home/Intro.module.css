@@ -6,7 +6,9 @@
 
 /* Zero-size anchor on the baseline after the last "a", as in the footer: the dot sits over that letter, the bird to its upper right */
 .perch { position: relative; display: inline-block; width: 0; height: 0; vertical-align: baseline; }
-.perch::before { content: ""; position: absolute; left: -.2em; bottom: .55em; width: .07em; height: .07em; border-radius: 50%; background: currentColor; animation: dotIn .45s var(--ease-out) .8s both; }
+/* Two dots over the "a" (tatvä), centred where the single dot was */
+.perch::before, .perch::after { content: ""; position: absolute; left: -.265em; bottom: .55em; width: .07em; height: .07em; border-radius: 50%; background: currentColor; animation: dotIn .45s var(--ease-out) .8s both; }
+.perch::after { left: -.135em; animation-delay: .9s; }
 .bird { position: absolute; left: .02em; bottom: .5em; width: .3em; height: auto; max-width: none; animation: birdIn .9s var(--ease-out) .6s both; }
 
 @keyframes introName { from { opacity: 0; transform: translateY(24px); } }

@@ -7,7 +7,7 @@ import { hasIntroPlayed, markIntroPlayed } from "@/lib/navigation";
 import styles from "./Intro.module.css";
 
 /**
- * The studio name alone on white, marked like the footer: a dot over the last "a" and the Tatva bird,
+ * The studio name alone on white, marked like the footer: two dots over the last "a" and the Tatva bird,
  * which flies in and lands beside it. Then it fades to reveal the page. Plays once per visit.
  */
 export default function Intro() {
@@ -19,7 +19,7 @@ export default function Intro() {
       <b className={styles.name}>
         {STUDIO_NAME}
         <span className={styles.perch}>
-          <Image className={styles.bird} src="/tatva/bird.png" alt="" width={385} height={305} sizes="160px" priority draggable={false} />
+          <Image className={styles.bird} src="/tatva/bird.png" alt="" width={745} height={525} sizes="160px" priority draggable={false} />
         </span>
       </b>
     </div>
