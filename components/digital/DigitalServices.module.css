@@ -1,8 +1,10 @@
 .section { padding: clamp(80px, 10vw, 130px) 0; }
+/* Opens the page, so leave room for the header above it */
+.section:first-of-type { padding-top: clamp(140px, 16vh, 190px); }
 
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; margin-bottom: 46px; }
-.head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: .95; color: var(--brand); margin-top: 14px; }
-.head h2 em { font-style: italic; color: #C2185B; }
+.head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: .95; color: var(--brand); margin-top: 14px; }
+.head h1 em { font-style: italic; color: #C2185B; }
 .head > p { max-width: 380px; color: var(--muted); line-height: 1.6; }
 .kicker { color: var(--dot); }
 

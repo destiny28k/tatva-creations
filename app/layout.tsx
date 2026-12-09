@@ -8,7 +8,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Tatva Creatives | Packaging design, print and paper engineering, Navi Mumbai",
+    default: "Tatva Creatives | Creative agency in Navi Mumbai: packaging, print, branding and digital",
     template: "%s | Tatva Creatives",
   },
   description: SITE_DESCRIPTION,
@@ -23,12 +23,12 @@ export const metadata: Metadata = {
     locale: "en_IN",
     siteName: "Tatva Creatives",
     url: "/",
-    title: "Tatva Creatives | Packaging design, print and paper engineering",
+    title: "Tatva Creatives | Creative agency in Navi Mumbai: packaging, print, branding and digital",
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tatva Creatives | Packaging design, print and paper engineering",
+    title: "Tatva Creatives | Creative agency in Navi Mumbai: packaging, print, branding and digital",
     description: SITE_DESCRIPTION,
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },

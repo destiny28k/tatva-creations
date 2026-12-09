@@ -7,7 +7,7 @@ export const SITE_URL = "https://www.tatvacreative.com";
 export const SITE_UPDATED = "2026-12-07";
 
 export const SITE_DESCRIPTION =
-  "Tatva Creatives is a creative studio in Navi Mumbai for concept development, packaging design, print promotion, paper engineering and digital solutions: ERP, websites, e-commerce and digital marketing.";
+  "Tatva Creatives is a creative agency in Navi Mumbai for concept development, packaging design, print promotion, paper engineering and digital solutions: ERP, websites, e-commerce and digital marketing.";
 
 export const SITE_KEYWORDS = [
   "packaging design Navi Mumbai",

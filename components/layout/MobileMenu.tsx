@@ -8,7 +8,7 @@ import styles from "./MobileMenu.module.css";
 
 const LINKS = [
   { href: "/work", label: "All concepts" },
-  { href: "/digital", label: "Digital" },
+  { href: "/digital", label: "Digital studio" },
   { href: "/#studio", label: "About" },
   { href: "/#services", label: "Services" },
   { href: "/#process", label: "Process" },

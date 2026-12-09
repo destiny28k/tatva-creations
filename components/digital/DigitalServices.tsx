@@ -111,9 +111,9 @@ export default function DigitalServices({ services }: { services: DigitalService
         <div className={styles.head} data-reveal="">
           <div>
             <p className={`cap ${styles.kicker}`}>01 &mdash; What we build</p>
-            <h2 id="build-title">
+            <h1 id="build-title">
               Six screens, <em>one studio.</em>
-            </h2>
+            </h1>
           </div>
           <p>Each card is a small live preview of the work. Everything here is designed, built and looked after by the same Tatva team.</p>
         </div>

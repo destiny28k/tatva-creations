@@ -20,7 +20,7 @@ export default function SiteHeader({ home = true }: Props) {
         </Link>
         <nav className={styles.nav} aria-label="Main">
           <Link href="/work" scroll={false}>All concepts</Link>
-          <Link href="/digital">Digital</Link>
+          <Link href="/digital">Digital studio</Link>
           <Link href={to("#studio")}>About</Link>
           <Link href={to("#services")}>Services</Link>
         </nav>
