@@ -16,9 +16,9 @@
 .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .card { position: relative; display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff; transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out), border-color .3s; animation: cardIn .7s var(--ease-out) both; animation-delay: calc(var(--k) * 70ms); }
 @keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(.98); } }
-.card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(35, 53, 107, .14); border-color: transparent; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(67, 99, 141, .14); border-color: transparent; }
 .artBox { position: relative; aspect-ratio: 10 / 7; background: var(--tint); padding: 8% 10%; }
-.num { position: absolute; left: 14px; top: 12px; font-size: 11px; font-weight: 600; letter-spacing: .14em; color: #23356B; opacity: .55; font-variant-numeric: tabular-nums; }
+.num { position: absolute; left: 14px; top: 12px; font-size: 11px; font-weight: 600; letter-spacing: .14em; color: #43638D; opacity: .55; font-variant-numeric: tabular-nums; }
 .body { padding: 18px 20px 22px; display: grid; gap: 8px; align-content: start; }
 .body h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.3vw, 32px); line-height: 1.05; }
 .body p { color: var(--muted); font-size: 15px; }

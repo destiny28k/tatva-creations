@@ -2,13 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { STUDIO_NAME } from "@/lib/content";
 import { hasIntroPlayed, markIntroPlayed } from "@/lib/navigation";
 import styles from "./Intro.module.css";
 
 /**
- * The studio name alone on white, marked like the footer: two dots over the last "a" and the Tatva bird,
- * which flies in and lands beside it. Then it fades to reveal the page. Plays once per visit.
+ * The studio name alone on white, in the logo's own lettering and colour ("tatvä"), with the Tatva bird,
+ * which flies in and lands to its upper right as in the logo. Then it fades to reveal the page. Plays once per visit.
  */
 export default function Intro() {
   const [show] = useState(() => !hasIntroPlayed());
@@ -17,7 +16,7 @@ export default function Intro() {
   return (
     <div className={styles.intro} aria-hidden="true">
       <b className={styles.name}>
-        {STUDIO_NAME}
+        tatvä
         <span className={styles.perch}>
           <Image className={styles.bird} src="/tatva/bird.png" alt="" width={745} height={525} sizes="160px" priority draggable={false} />
         </span>

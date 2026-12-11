@@ -30,8 +30,8 @@
 .face { position: absolute; inset: 0; overflow: hidden; backface-visibility: visible; }
 .board { background: #F4F1E8; }
 .art { opacity: var(--art); }
-.cut { border: 1.5px solid #1C2448; opacity: calc(1 - var(--art) * .75); }
-.tag { position: absolute; left: 8px; top: 6px; font-family: var(--body); font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #1C2448; opacity: calc(1 - var(--art)); }
+.cut { border: 1.5px solid #2F4A6E; opacity: calc(1 - var(--art) * .75); }
+.tag { position: absolute; left: 8px; top: 6px; font-family: var(--body); font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #2F4A6E; opacity: calc(1 - var(--art)); }
 
 /* Fold lines are dashed orange, as on a real dieline */
 .fold { position: absolute; border: 0 dashed var(--dot); opacity: calc(1 - var(--art) * .8); }
@@ -48,7 +48,7 @@
 /* Back panel with an arched header, folds up off the base */
 .back { left: 0; bottom: 100%; width: 100%; height: calc(var(--w) * .82); transform-origin: 50% 100%; transform: rotateX(calc(var(--fb) * -90deg)); }
 .back .face { border-radius: 50% 50% 3px 3px / 26% 26% 3px 3px; }
-.back .art { background: repeating-conic-gradient(from -90deg at 50% 100%, #F5C518 0 7deg, #F8D85A 7deg 14deg); display: grid; place-content: center; text-align: center; gap: calc(var(--w) * .015); color: #23356B; padding-top: 12%; }
+.back .art { background: repeating-conic-gradient(from -90deg at 50% 100%, #F5C518 0 7deg, #F8D85A 7deg 14deg); display: grid; place-content: center; text-align: center; gap: calc(var(--w) * .015); color: #43638D; padding-top: 12%; }
 .back .art small { font-family: var(--body); font-size: calc(var(--w) * .032); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 .back .art strong { font-family: var(--serif); font-weight: 400; font-size: calc(var(--w) * .14); line-height: .9; }
 .back .art em { font-style: normal; font-family: var(--body); font-size: calc(var(--w) * .03); font-weight: 600; letter-spacing: .06em; }

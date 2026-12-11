@@ -7,7 +7,7 @@ import { useFrame } from "@/hooks/useFrame";
 import { useReducedMotion } from "@/hooks/useMediaQuery";
 import styles from "./Process.module.css";
 
-const COLORS = ["#23356B", "#7E8C2D", "#1F7A8C", "#C2185B", "#EF7D22", "#C79A12", "#7E8C2D"];
+const COLORS = ["#43638D", "#7E8C2D", "#1F7A8C", "#C2185B", "#EF7D22", "#C79A12", "#7E8C2D"];
 
 /** The seven steps as a track whose line fills, and whose steps light up, as the section scrolls past. */
 export default function Process({ steps }: { steps: ListItem[] }) {

@@ -1,18 +1,14 @@
-/* Timeline: the name rises in (0-1s), the dot pops (0.8s), the bird flies in and lands (0.6-1.5s), then the white fades (1.8s). */
+/* Timeline: the name rises in (0-1s), the bird flies in and lands (0.6-1.5s), then the white fades (1.8s). */
 
 .intro { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: grid; place-items: center; pointer-events: none; animation: introOut .7s 1.8s both; }
 
-.name { font-family: var(--serif); font-weight: 400; font-size: clamp(96px, 19vw, 260px); line-height: 1; letter-spacing: -.01em; color: var(--brand); animation: introName 1s var(--ease-out) both; }
+.name { font-family: var(--logo); font-weight: 800; font-size: clamp(80px, 15vw, 210px); line-height: 1; letter-spacing: -.02em; color: var(--logo-blue); animation: introName 1s var(--ease-out) both; }
 
-/* Zero-size anchor on the baseline after the last "a", as in the footer: the dot sits over that letter, the bird to its upper right */
+/* Zero-size anchor on the baseline after the last "a", the bird sits to its upper right, as in the logo */
 .perch { position: relative; display: inline-block; width: 0; height: 0; vertical-align: baseline; }
-/* Two dots over the "a" (tatvä), centred where the single dot was */
-.perch::before, .perch::after { content: ""; position: absolute; left: -.265em; bottom: .55em; width: .07em; height: .07em; border-radius: 50%; background: currentColor; animation: dotIn .45s var(--ease-out) .8s both; }
-.perch::after { left: -.135em; animation-delay: .9s; }
-.bird { position: absolute; left: .02em; bottom: .5em; width: .3em; height: auto; max-width: none; animation: birdIn .9s var(--ease-out) .6s both; }
+.bird { position: absolute; left: .04em; bottom: .45em; width: .62em; height: auto; max-width: none; animation: birdIn .9s var(--ease-out) .6s both; }
 
 @keyframes introName { from { opacity: 0; transform: translateY(24px); } }
-@keyframes dotIn { from { opacity: 0; transform: scale(0); } }
 @keyframes birdIn {
   0% { opacity: 0; transform: translate(-3.2em, .9em) rotate(-22deg) scale(.6); }
   30% { opacity: 1; }

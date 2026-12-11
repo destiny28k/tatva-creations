@@ -9,7 +9,7 @@
   overflow: hidden;
   background:
     radial-gradient(circle at 78% 50%, rgba(245, 197, 24, .12), transparent 42%),
-    radial-gradient(circle at 15% 85%, rgba(35, 53, 107, .06), transparent 40%),
+    radial-gradient(circle at 15% 85%, rgba(67, 99, 141, .06), transparent 40%),
     #FAFAF8;
   isolation: isolate;
 }
@@ -21,8 +21,8 @@
   inset: 0;
   z-index: -1;
   background:
-    repeating-linear-gradient(90deg, transparent 0 119px, rgba(35, 53, 107, .07) 119px 120px),
-    repeating-linear-gradient(0deg, transparent 0 119px, rgba(35, 53, 107, .07) 119px 120px);
+    repeating-linear-gradient(90deg, transparent 0 119px, rgba(67, 99, 141, .07) 119px 120px),
+    repeating-linear-gradient(0deg, transparent 0 119px, rgba(67, 99, 141, .07) 119px 120px);
   mask-image: radial-gradient(ellipse at 70% 50%, #000 10%, transparent 70%);
 }
 

@@ -71,7 +71,7 @@ const ART: Record<Kind, React.ReactNode> = {
       </g>
       <g className={s.roll}><circle className={s.paper} cx="100" cy="44" r="20" /><line className={s.line} x1="100" y1="24" x2="100" y2="64" /></g>
       <g className={s.roll}><circle className={s.paper} cx="100" cy="100" r="20" /><line className={s.line} x1="80" y1="100" x2="120" y2="100" /></g>
-      <rect className={s.thin} x="30" y="20" width="140" height="104" rx="6" stroke="#23356B" />
+      <rect className={s.thin} x="30" y="20" width="140" height="104" rx="6" stroke="#43638D" />
     </>
   ),
   execution: (

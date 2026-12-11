@@ -41,15 +41,18 @@
 @keyframes tileIn { from { opacity: 0; transform: translateY(46px) scale(.9); } }
 
 /* Studio name in the middle */
-.mast { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); z-index: 3; background: var(--bg); padding: 26px 48px 22px; text-align: center; pointer-events: none; display: grid; gap: 12px; width: max-content; max-width: calc(100% - 40px); }
+.mast { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); z-index: 3; background: rgba(255, 255, 255, .84); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); border-radius: 26px; box-shadow: 0 30px 60px -24px rgba(17, 17, 17, .35), 0 0 0 1px rgba(255, 255, 255, .6) inset; overflow: hidden; padding: 28px 52px 30px; text-align: center; pointer-events: none; display: grid; gap: 12px; width: max-content; max-width: calc(100% - 40px); }
+/* Frosted card: the wall glows through softly; the five bird colours run along the bottom edge, as in the footer */
+.mast::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, #43638D 0 20%, #7E8C2D 20% 40%, #C2185B 40% 60%, #EF7D22 60% 80%, #F5C518 80%); }
 .mast h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 9.5vw, 124px); line-height: .95; letter-spacing: -.01em; color: var(--brand); }
-.mast .name { display: flex; justify-content: center; align-items: flex-end; }
-.bird { width: auto; height: .58em; margin: 0 0 .06em .03em; pointer-events: none; }
+.mast .name { display: flex; justify-content: center; align-items: flex-end; font-family: var(--logo); font-weight: 800; font-size: clamp(48px, 7.6vw, 100px); letter-spacing: -.02em; color: var(--logo-blue); }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bird { width: auto; height: .62em; margin: 0 0 .5em .04em; pointer-events: none; }
 .entrance .bird { animation: birdIn 1s var(--ease-out) 1.9s backwards; }
 @keyframes birdIn { from { opacity: 0; transform: translate(-30%, 25%) rotate(-14deg) scale(.7); } }
 .split { display: flex; justify-content: center; align-items: center; gap: 14px; }
 .split i { width: 7px; height: 7px; background: var(--dot); transform: rotate(45deg); flex: none; }
-.line { font-family: var(--serif); font-style: italic; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.25; height: 1.25em; overflow: hidden; }
+.line { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.1vw, 28px); line-height: 1.25; height: 1.25em; overflow: hidden; }
 .line span { display: inline-block; animation: lineIn .6s var(--ease-out) both; }
 @keyframes lineIn { from { opacity: 0; transform: translateY(70%); } }
 

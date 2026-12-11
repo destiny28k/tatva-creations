@@ -47,7 +47,7 @@ export default function RootLayout({ children, modal }: { children: React.ReactN
       <body>
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=Archivo:wdth,wght@76,900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=Archivo:wdth,wght@76,900&family=Merriweather+Sans:wght@800&display=swap"
           precedence="default"
         />
         {children}

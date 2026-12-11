@@ -16,12 +16,17 @@ img { max-width: 100%; }
   --muted: #6B6B6B;
   --line: #E4E4E2;
   --soft: #F4F4F2;
-  --brand: #23356B;
+  /* The blue of the "tatvä" wordmark in the logo, used for every button, heading and brand mark; deep is its darker shade for hover */
+  --brand: #43638D;
+  --brand-deep: #2F4A6E;
   --dot: #EF7D22;
   /* Screen height that does not jump when a phone's address bar shows or hides */
   --screen: 100vh;
   --hh: clamp(520px, calc(var(--screen) * .86), 880px);
   --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  /* Lettering and colour of the "tatvä" wordmark in the logo */
+  --logo: "Merriweather Sans", "Trebuchet MS", sans-serif;
+  --logo-blue: var(--brand);
   --body: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --ease-out: cubic-bezier(.2, .8, .2, 1);
 }

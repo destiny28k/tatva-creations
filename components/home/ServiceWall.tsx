@@ -249,7 +249,9 @@ export default function ServiceWall({ rows, lines, header }: Props) {
 
       <div ref={mastRef} className={styles.mast}>
         <h1 className={styles.name}>
-          {STUDIO_NAME}
+          {/* The name in the logo's own lettering and colour; screen readers and search get "Tatva" */}
+          <span aria-hidden="true">tatvä</span>
+          <span className={styles.srOnly}>{STUDIO_NAME}</span>
           {/* The bird from the logo, placed beside the name as it is in the logo */}
           <Image className={styles.bird} src="/tatva/bird.png" alt="" width={745} height={525} sizes="120px" priority draggable={false} />
         </h1>

@@ -21,7 +21,7 @@ export const CONTACT: Contact = {
 export const WHATSAPP_URL = "https://wa.me/918108588335";
 
 /** Brand colours from the Tatva logo. */
-export const BRAND = { navy: "#23356B", olive: "#7E8C2D", magenta: "#C2185B", orange: "#EF7D22", yellow: "#F5C518" };
+export const BRAND = { navy: "#43638D" /* logo blue */, olive: "#7E8C2D", magenta: "#C2185B", orange: "#EF7D22", yellow: "#F5C518" };
 
 /**
  * Tiles on each row of the hero wall, in order. "slug" shows a project's main photo;
@@ -108,7 +108,7 @@ const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?w=900&
 
 /** Home hero wall: what the studio does, half print and packaging, half digital. Photos show the craft, not client products. */
 export const WALL_SERVICES: WallService[] = [
-  { id: "concept", group: "print", title: "Concept development", icon: "concept", color: "#23356B", tags: ["Brand ideas", "Campaigns"], photo: unsplash("1758691736980-c619fa4203bb") },
+  { id: "concept", group: "print", title: "Concept development", icon: "concept", color: "#43638D", tags: ["Brand ideas", "Campaigns"], photo: unsplash("1758691736980-c619fa4203bb") },
   { id: "packaging", group: "print", title: "Packaging design", icon: "packaging", color: "#C99400", tags: ["Cartons", "Labels", "Gift boxes"], photo: unsplash("1782405183431-893f08e24b1a") },
   { id: "print", group: "print", title: "Print promotion", icon: "print", color: "#7E8C2D", tags: ["Calendars", "Launch kits"], photo: unsplash("1715154470884-1c2be0b0129f") },
   { id: "paper", group: "print", title: "Paper engineering", icon: "paper", color: "#C2185B", tags: ["Pop-ups", "Standees", "Displays"], photo: unsplash("1776042448583-2304f9c7c490") },

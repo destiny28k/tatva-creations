@@ -9,11 +9,11 @@ import styles from "./Hero.module.css";
 
 /** The word at the end of the headline, and the colour it is printed in. */
 const WORDS: { word: string; color: string }[] = [
-  { word: "packaging", color: "#23356B" },
+  { word: "packaging", color: "#43638D" },
   { word: "pop-ups", color: "#C2185B" },
   { word: "calendars", color: "#7E8C2D" },
   { word: "displays", color: "#EF7D22" },
-  { word: "campaigns", color: "#23356B" },
+  { word: "campaigns", color: "#43638D" },
   { word: "websites", color: "#C2185B" },
 ];
 
@@ -22,7 +22,7 @@ type Face = { label: string; art: ArtKind; color: string };
 /** Each side of the box is one thing the studio does. */
 const FACES: Record<"front" | "top" | "bottom" | "left" | "right" | "back", Face> = {
   front: { label: "Packaging", art: "packaging", color: "#F5C518" },
-  top: { label: "Concept", art: "concept", color: "#23356B" },
+  top: { label: "Concept", art: "concept", color: "#43638D" },
   bottom: { label: "Print", art: "print", color: "#EF7D22" },
   left: { label: "Paper engineering", art: "paper", color: "#7E8C2D" },
   right: { label: "Digital", art: "web", color: "#C2185B" },
